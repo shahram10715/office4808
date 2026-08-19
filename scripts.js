@@ -10,4 +10,26 @@ document.addEventListener('DOMContentLoaded', function () {
     buttons.forEach(btn => {
         btn.addEventListener('click', () => activate(btn.dataset.tab));
     });
+
+    const projectListBody = document.getElementById('project-list-body');
+
+    fetch('List_of_projects_03.csv')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Project list could not be loaded.');
+            }
+            return response.text();
+        })
+        .then(csv => {
+            const rows = csv.trim().split(/\r?\n/).slice(1)
+                .map(row => row.split(',').slice(0, 5))
+                .filter(row => row.some(cell => cell.trim()));
+
+            projectListBody.innerHTML = rows.map(row => `
+                <tr>${row.map(cell => `<td>${cell.trim()}</td>`).join('')}</tr>
+            `).join('');
+        })
+        .catch(() => {
+            projectListBody.innerHTML = '<tr><td colspan="5">فهرست پروژه‌ها در حال حاضر قابل بارگذاری نیست.</td></tr>';
+        });
 });

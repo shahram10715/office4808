@@ -134,6 +134,34 @@ header p {
     display: block;
 }
 
+.project-table-wrapper {
+    overflow-x: auto;
+}
+
+.project-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+    font-size: 16px;
+}
+
+.project-table th,
+.project-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #e5e9ee;
+    white-space: nowrap;
+}
+
+.project-table th {
+    background: #e6edf5;
+    color: #003366;
+    font-weight: 700;
+}
+
+.project-table tbody tr:hover {
+    background: #f5f7fa;
+}
+
 /* Project items: text + images side by side on laptop */
 .project-item {
     display: flex;
