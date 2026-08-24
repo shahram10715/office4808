@@ -3,18 +3,26 @@ body {
     font-family: 'Vazirmatn', Arial, sans-serif;
     background: #f5f7fa;
     color: #333;
+    line-height: 1.6;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 header {
     background: #003366;
     color: white;
-    padding: 20px 40px;
-    width: 90%;
-    max-width: 900px;
-    margin: 40px auto;
+    padding: 20px clamp(18px, 4vw, 40px);
+    width: min(90%, 980px);
+    margin: clamp(16px, 5vw, 40px) auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 20px;
+    border-radius: 10px;
 }
 
 .header-titles {
@@ -27,35 +35,35 @@ header {
 }
 
 .header-titles h4 {
-    font-size: 18px;
+    font-size: clamp(15px, 2vw, 18px);
     font-weight: 500;
     opacity: 0.95;
 }
 
 .header-titles h3 {
     margin-top: 8px;
-    font-size: 22px;
+    font-size: clamp(18px, 2.5vw, 22px);
 }
 
 .header-logo {
-    height: 72px;
+    height: clamp(52px, 9vw, 72px);
     width: auto;
     object-fit: contain;
+    flex: 0 0 auto;
 }
 
 .container {
     direction: rtl;
-    width: 90%;
-    max-width: 900px;
-    margin: 40px auto;
+    width: min(90%, 980px);
+    margin: clamp(16px, 5vw, 40px) auto;
     background: white;
-    padding: 30px;
+    padding: clamp(20px, 4vw, 30px);
     border-radius: 10px;
     box-shadow: 0 0 15px rgba(0,0,0,0.08);
 }
 
 .section-title {
-    font-size: 24px;
+    font-size: clamp(21px, 3vw, 24px);
     margin-bottom: 15px;
     color: #003366;
 }
@@ -116,6 +124,7 @@ header {
     padding: 0;
     margin: 0;
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
     justify-content: flex-start; /* in RTL, flex-start is the right side */
 }
@@ -123,6 +132,7 @@ header {
 .tab-button {
     background: transparent;
     border: none;
+    min-height: 44px;
     padding: 8px 14px;
     border-radius: 6px;
     cursor: pointer;
@@ -156,9 +166,12 @@ header {
 
 .project-table-wrapper {
     overflow-x: auto;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
 }
 
-.project-table {
+.project-table,
+.project-table-wrapper table {
     width: 100%;
     border-collapse: collapse;
     text-align: right;
@@ -166,7 +179,9 @@ header {
 }
 
 .project-table th,
-.project-table td {
+.project-table td,
+.project-table-wrapper th,
+.project-table-wrapper td {
     padding: 11px 12px;
     border-bottom: 1px solid #e5e9ee;
     white-space: nowrap;
@@ -218,17 +233,67 @@ header {
     box-shadow: 0 0 8px rgba(0,0,0,0.1);
 }
 
-/* Mobile: stack text above images */
 @media (max-width: 700px) {
+    header {
+        align-items: flex-start;
+    }
+
+    .header-titles {
+        flex: 1;
+    }
+
     .project-item {
         flex-direction: column;
+        gap: 14px;
+        margin-bottom: 24px;
+        padding-bottom: 18px;
+    }
+
+    .project-text,
+    .contact-item {
+        font-size: 16px;
     }
 
     .project-images {
         justify-content: flex-start;
+        width: 100%;
     }
 
     .project-images img {
         max-width: 100%;
+    }
+
+    .services-list li {
+        padding-right: 24px;
+        font-size: 16px;
+    }
+
+    .footer {
+        margin-top: 24px;
+        padding: 16px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 420px) {
+    header {
+        width: calc(100% - 24px);
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .container {
+        width: calc(100% - 24px);
+        padding: 16px;
+    }
+
+    .tab-buttons {
+        gap: 4px;
+    }
+
+    .tab-button {
+        flex: 1 1 auto;
+        padding: 8px 10px;
+        font-size: 15px;
     }
 }
