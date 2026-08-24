@@ -8,19 +8,36 @@ body {
 header {
     background: #003366;
     color: white;
-    padding: 40px 20px;
-    text-align: center;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
-header h1 {
+.header-titles {
+    text-align: right;
+}
+
+.header-titles h4,
+.header-titles h3 {
     margin: 0;
-    font-size: 36px;
 }
 
-header p {
-    margin-top: 10px;
+.header-titles h4 {
     font-size: 18px;
-    opacity: 0.9;
+    font-weight: 500;
+    opacity: 0.95;
+}
+
+.header-titles h3 {
+    margin-top: 8px;
+    font-size: 22px;
+}
+
+.header-logo {
+    height: 72px;
+    width: auto;
+    object-fit: contain;
 }
 
 .container {
