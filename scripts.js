@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const projectListBody = document.getElementById('project-list-body');
 
-    fetch('List_of_projects_03.csv')
+    fetch('https://raw.githubusercontent.com/shahram10715/office4808/refs/heads/main/List_of_projects_03.csv')
         .then(response => {
             if (!response.ok) {
                 throw new Error('Project list could not be loaded.');
