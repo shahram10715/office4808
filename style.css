@@ -176,6 +176,7 @@ header {
     border-collapse: collapse;
     text-align: right;
     font-size: 16px;
+    table-layout: fixed;
 }
 
 .project-table th,
@@ -184,16 +185,21 @@ header {
 .project-table-wrapper td {
     padding: 11px 12px;
     border-bottom: 1px solid #e5e9ee;
-    white-space: nowrap;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+    vertical-align: top;
 }
 
-.project-table th {
+.project-table th,
+.project-table-wrapper th {
     background: #e6edf5;
     color: #003366;
     font-weight: 700;
 }
 
-.project-table tbody tr:hover {
+.project-table tbody tr:hover,
+.project-table-wrapper tbody tr:hover {
     background: #f5f7fa;
 }
 
@@ -295,5 +301,11 @@ header {
         flex: 1 1 auto;
         padding: 8px 10px;
         font-size: 15px;
+    }
+
+    .project-table-wrapper th,
+    .project-table-wrapper td {
+        padding: 8px 6px;
+        font-size: 13px;
     }
 }
